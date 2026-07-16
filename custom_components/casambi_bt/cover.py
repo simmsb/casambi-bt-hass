@@ -30,8 +30,7 @@ def _is_cover_unit(unit: Unit) -> bool:
     Cover units are identified by having an EXT/ mode (externally controlled
     actuator) combined with a DIMMER control (position feedback).
     """
-    controls = {c.type for c in unit.unitType.controls}
-    return unit.unitType.mode.startswith("EXT/") and UnitControlType.DIMMER in controls
+    return false
 
 
 async def async_setup_entry(
