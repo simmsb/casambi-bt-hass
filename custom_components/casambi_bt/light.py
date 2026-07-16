@@ -77,13 +77,13 @@ async def async_setup_entry(
     light_entities: list[CasambiLight] = [
         CasambiLightUnit(casa_api, u)
         for u in casa_api.get_units(CASA_LIGHT_CTRL_TYPES)
-        if not _is_cover_unit(u) and not _is_sensor_platform_unit(u)
     ]
 
     group_entities: list[CasambiLight] = []
     if config_entry.data[CONF_IMPORT_GROUPS]:
         group_entities = [CasambiLightGroup(casa_api, g) for g in casa_api.get_groups()]
 
+    _LOGGER.info("Creating %d light entities, %d group entities", len(light_entities), len(group_entities))
     async_add_entities(light_entities + group_entities)
 
 
